@@ -3,41 +3,38 @@ Regional Sales Performance Analysis examines and visualizes sales data across re
 
 Table of Contents
 
-*[Overview]
-*[Features]
-*[Dataset]
-*[Installation]
-*[Usage]
-*[Exploratory Data Analysis (EDA)]
-*[Feature Engineering]
-*[Predictive Modeling]
-*[Insights & Recommendations]
-*[Contributing]
-*[License]
+*[Overview](#Overview)
+*[Features](#Features)
+*[Dataset](#Dataset)
+*[Installation](#Installation)
+*[Usage](#Usage)
+*[Exploratory Data Analysis (EDA)](#Exploratory Data Analysis (EDA))
+*[Feature Engineering](#Feature Engineering)
+*[Predictive Modeling](#Predictive Modeling)
+*[Insights & Recommendations](#Insights & Recommendations)
+*[Contributing](#Contributing)
+*[License](#License)
 
-##Overview
+------
+
+## Overview
 
 This project analyzes 9,994 transactions from a Superstore dataset to identify sales trends, top-performing products, profit drivers, and customer segments. The goal is to deliver actionable business insights and build predictive models to forecast profit for upcoming orders. Techniques used include data cleaning, exploratory data analysis, feature engineering, RFM segmentation, time series analysis, and machine learning (Random Forest & XGBoost).
 
-##Features
+------
 
-*[Analyze sales, profit, and discount patterns.]
+## Features
 
-Identify top-performing regions, states, cities, and products.
+*Analyze sales, profit, and discount patterns.
+*Identify top-performing regions, states, cities, and products.
+*RFM customer segmentation for targeted marketing.
+*Monthly and seasonal trend analysis.
+*Loss-making sub-category identification.
+*Predictive modeling using Random Forest and XGBoost.
+*Feature importance and SHAP explainability.
+*Forecasting future sales using Exponential Smoothing.
 
-RFM customer segmentation for targeted marketing.
-
-Monthly and seasonal trend analysis.
-
-Loss-making sub-category identification.
-
-Predictive modeling using Random Forest and XGBoost.
-
-Feature importance and SHAP explainability.
-
-Forecasting future sales using Exponential Smoothing.
-
-Dataset
+## Dataset
 
 CSV file: Sample - Superstore.csv
 
@@ -47,34 +44,25 @@ Key columns: Order ID, Order Date, Ship Date, Sales, Quantity, Discount, Profit,
 
 Dataset contains US sales transactions between 2014–2017.
 
-Installation
+## Installation
+
 Prerequisites
-
-Python 3.x
-
-Pandas
-
-NumPy
-
-Matplotlib
-
-Seaborn
-
-Scikit-learn
-
-Statsmodels
-
-XGBoost
-
-SHAP
-
-WordCloud
+*Python 3.x
+*Pandas
+*NumPy
+*Matplotlib
+*Seaborn
+*Scikit-learn
+*Statsmodels
+*XGBoost
+*SHAP
+*WordCloud
 
 Install dependencies:
 
 pip install -r requirements.txt
 
-Usage
+## Usage
 
 Clone the repository:
 
@@ -99,7 +87,7 @@ Feature importance & model predictions
 
 Forecasting plots
 
-Exploratory Data Analysis (EDA)
+## Exploratory Data Analysis (EDA)
 
 Correlation matrix of numeric features.
 
@@ -117,7 +105,7 @@ Impact of discount on profit.
 
 Loss-making sub-categories identification.
 
-Feature Engineering
+## Feature Engineering
 
 Extracted YearMonth, OrderY, OrderM.
 
@@ -127,8 +115,9 @@ RFM features for customer segmentation.
 
 Categorical encoding using one-hot encoding.
 
-Predictive Modeling
-Random Forest Regressor
+## Predictive Modeling
+
+# Random Forest Regressor
 
 Split data: 80% train, 20% test
 
@@ -138,7 +127,7 @@ Test RMSE: 238.70
 
 Top features: Discounted Sales, Sales, Discount, Sales per Quantity
 
-XGBoost Regressor
+# XGBoost Regressor
 
 Test RMSE: 256.57
 
@@ -150,7 +139,7 @@ SHAP summary plot for feature impact.
 
 Cross-validated R2 mean: 0.52
 
-Insights & Recommendations
+# Insights & Recommendations
 
 Sales peak in December, low during spring & late summer — plan promotions accordingly.
 
