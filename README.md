@@ -115,7 +115,7 @@ Categorical encoding using one-hot encoding.
 
 ## Predictive Modeling
 
-# Random Forest Regressor
+### Random Forest Regressor
 
 Split data: 80% train, 20% test
 
@@ -125,7 +125,7 @@ Test RMSE: 238.70
 
 Top features: Discounted Sales, Sales, Discount, Sales per Quantity
 
-# XGBoost Regressor
+### XGBoost Regressor
 
 Test RMSE: 256.57
 
@@ -137,7 +137,7 @@ SHAP summary plot for feature impact.
 
 Cross-validated R2 mean: 0.52
 
-# Insights & Recommendations
+### Insights & Recommendations
 
 Sales peak in December, low during spring & late summer — plan promotions accordingly.
 
