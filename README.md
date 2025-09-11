@@ -3,55 +3,49 @@ Regional Sales Performance Analysis examines and visualizes sales data across re
 
 Table of Contents
 
-Overview
+*[Overview]
+*[Features]
+*[Dataset]
+*[Installation]
+*[Usage]
+*[Exploratory Data Analysis (EDA)]
+*[Feature Engineering]
+*[Predictive Modeling]
+*[Insights & Recommendations]
+*[Contributing]
+*[License]
 
-Features
+##Overview
 
-Dataset
+This project analyzes 9,994 transactions from a Superstore dataset to identify sales trends, top-performing products, profit drivers, and customer segments. The goal is to deliver actionable business insights and build predictive models to forecast profit for upcoming orders. Techniques used include data cleaning, exploratory data analysis, feature engineering, RFM segmentation, time series analysis, and machine learning (Random Forest & XGBoost).
 
-Installation
+##Features
 
-Usage
+*[Analyze sales, profit, and discount patterns.]
 
-Model
+Identify top-performing regions, states, cities, and products.
 
-Results
+RFM customer segmentation for targeted marketing.
 
-Contributing
+Monthly and seasonal trend analysis.
 
-License
+Loss-making sub-category identification.
 
-Overview
+Predictive modeling using Random Forest and XGBoost.
 
-This project analyzes the Superstore dataset (2014–2017) to identify trends, understand profit drivers, evaluate customer segments, and build predictive models for future profits. The analysis covers sales patterns, top-performing products, regions, sub-categories, customer segmentation (RFM), and shipping performance. Key insights inform business decisions, marketing strategies, and inventory planning.
+Feature importance and SHAP explainability.
 
-Features
-
-Explores sales, profit, discount, and shipping trends.
-
-Identifies top and loss-making sub-categories.
-
-Performs RFM customer segmentation.
-
-Visualizes trends using heatmaps, bar plots, scatter plots, and word clouds.
-
-Predicts profits using Random Forest and XGBoost regressors.
-
-Applies time series analysis and exponential smoothing for forecasting.
-
-Provides actionable business recommendations.
+Forecasting future sales using Exponential Smoothing.
 
 Dataset
 
-Source: Sample - Superstore.csv
+CSV file: Sample - Superstore.csv
 
-Entries: 9,994
+9,994 rows × 21 columns
 
-Columns: 21, including Order ID, Order Date, Sales, Profit, Discount, Category, Sub-Category, Region, and more.
+Key columns: Order ID, Order Date, Ship Date, Sales, Quantity, Discount, Profit, Region, Category, Sub-Category
 
-Format: CSV
-
-Usage: Place the dataset in /content/Sample - Superstore.csv or update path in the notebook.
+Dataset contains US sales transactions between 2014–2017.
 
 Installation
 Prerequisites
@@ -72,11 +66,11 @@ Statsmodels
 
 XGBoost
 
-WordCloud
-
 SHAP
 
-Install dependencies using:
+WordCloud
+
+Install dependencies:
 
 pip install -r requirements.txt
 
@@ -84,8 +78,8 @@ Usage
 
 Clone the repository:
 
-git clone https://github.com/your-username/superstore-sales-analysis.git
-cd superstore-sales-analysis
+git clone https://github.com/your-username/superstore-analysis.git
+cd superstore-analysis
 
 
 Run the Jupyter Notebook:
@@ -93,56 +87,93 @@ Run the Jupyter Notebook:
 jupyter notebook Superstore_Analysis.ipynb
 
 
-Expected outputs:
+Outputs include:
 
-Data exploration tables (df.head(), df.info())
+Sales & profit trends
 
-Visualizations for sales, profit, and discounts
+Customer segmentation visualizations
 
-Customer segmentation charts (RFM)
+Top regions, states, cities, and products
 
-Predictive modeling results with feature importances and SHAP plots
+Feature importance & model predictions
 
-Forecasted sales using exponential smoothing
+Forecasting plots
 
-Model
+Exploratory Data Analysis (EDA)
 
-Random Forest Regressor: Best hyperparameters – n_estimators=100, max_depth=None, min_samples_split=2, min_samples_leaf=1.
+Correlation matrix of numeric features.
 
-Cross-validated R²: 0.5245
+Boxplots for Sales, Profit, and Discount.
+
+Monthly and yearly sales trends (line plot & heatmap).
+
+Region-wise, state-wise, and city-wise sales/profit analysis.
+
+Category & sub-category analysis with pie charts & bar plots.
+
+Wordcloud for top products.
+
+Impact of discount on profit.
+
+Loss-making sub-categories identification.
+
+Feature Engineering
+
+Extracted YearMonth, OrderY, OrderM.
+
+Calculated Discounted Sales, Sales per Quantity, Profit Margin, Shipping Time.
+
+RFM features for customer segmentation.
+
+Categorical encoding using one-hot encoding.
+
+Predictive Modeling
+Random Forest Regressor
+
+Split data: 80% train, 20% test
+
+Best R2 Score (CV): 0.73
 
 Test RMSE: 238.70
 
-Key features: Discounted Sales, Sales, Discount, Sales per Quantity
+Top features: Discounted Sales, Sales, Discount, Sales per Quantity
 
-XGBoost Regressor:
+XGBoost Regressor
 
 Test RMSE: 256.57
 
-Test R²: -0.3576
+Test R2 Score: -0.36
 
-Feature engineering included creating Discounted Sales, Profit Margin, Shipping Time, Sales per Quantity, and time features (OrderY, OrderM, YearMonth).
+Model Explainability
 
-Categorical encoding applied for Segment, Region, Category, and Ship Mode.
+SHAP summary plot for feature impact.
 
-Results
+Cross-validated R2 mean: 0.52
 
-Total Sales: $2,297,200.86
+Insights & Recommendations
 
-Total Profit: $286,397.02
+Sales peak in December, low during spring & late summer — plan promotions accordingly.
 
-Average Order Value: $458.61
+West region & California drive the most sales and profit.
+
+Technology category has the highest profit margin; Furniture underperforms.
+
+Loss-making sub-categories: Tables, Bookcases, Supplies, etc.
+
+RFM segmentation shows a large number of recent customers — loyalty programs recommended.
+
+Top predictive features: Sales, Quantity, Discounted Sales, Region, Category, Segment.
+
+3-month moving average smooths sales volatility for planning.
+
+Key Business Metrics:
+
+Total Sales: 2,297,200.86
+
+Total Profit: 286,397.02
+
+Average Order Value: 458.61
+
+Total Orders: 793
 
 Unique Customers: 793
-
-Top Sales Months: [Period('2017-11', 'M'), Period('2016-12', 'M'), Period('2017-09', 'M'), Period('2017-12', 'M'), Period('2014-09', 'M')]
-
-Highest Sales Region: West
-
-Top Sales Category: Technology
-
-Most Loss-Making Sub-Categories: Tables, Bookcases, Supplies, Fasteners, Machines, Labels, Art, Envelopes, Furnishings, Appliances
-
-Average Shipping Time: 3.96 days
-
-Visualizations include monthly trends, heatmaps, bar charts, scatterplots, word clouds, and RFM clusters.
